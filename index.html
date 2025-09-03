@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 GIRI 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffccd5, #ff758f);
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin: 15px auto;
+      max-width: 400px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      background-color: #ff758f;
+      color: white;
+      cursor: pointer;
+    }
+    input, textarea {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 GIRI 💖</h1>  <div class="card">
+    <h2>Time Together ⏰</h2>
+    <p id="timeTogether">Loading...</p>
+  </div>  <div class="card">
+    <h2>Fun Game 🎮</h2>
+    <button onclick="playGame()">Play</button>
+    <p id="gameResult"></p>
+  </div>  <div class="card">
+    <h2>Special Message 💌</h2>
+    <p style="font-style: italic;">Every moment with you is a blessing. 💕</p>
+  </div>  <div class="card">
+    <h2>Countdown to Our Anniversary 🎉</h2>
+    <p id="countdown">Loading...</p>
+  </div>  <div class="card">
+    <h2>Send Me a Message ✨</h2>
+    <textarea id="userMessage" placeholder="Type something cute for me!"></textarea><br>
+    <button onclick="sendMessage()">Send</button>
+    <p id="messageResult"></p>
+  </div>  <script>
+    // Time Together Tracker
+    const startDate = new Date('2025-04-14');
+    function updateTime() {
+      const now = new Date();
+      const diff = now - startDate;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      document.getElementById('timeTogether').innerText = `${days} days, ${hours} hours, ${minutes} minutes`;
+    }
+    updateTime();
+    setInterval(updateTime, 60000);
+
+    // Fun Game
+    function playGame() {
+      const messages = [
+        "You win a kiss! 💋",
+        "You get unlimited hugs 🤗",
+        "She owes you ice cream 🍦",
+        "You must plan a cute date 🌸",
+        "She wins, so treat her! 🎁"
+      ];
+      const result = messages[Math.floor(Math.random() * messages.length)];
+      document.getElementById('gameResult').innerText = result;
+    }
+
+    // Countdown to Anniversary
+    const anniversaryDate = new Date('2026-04-14');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = anniversaryDate - now;
+      if(diff > 0){
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+        document.getElementById('countdown').innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+      } else {
+        document.getElementById('countdown').innerText = "Happy Anniversary! 🎉";
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Message Feature
+    function sendMessage() {
+      const msg = document.getElementById('userMessage').value;
+      if(msg.trim() === '') {
+        document.getElementById('messageResult').innerText = 'Please type a message.';
+      } else {
+        document.getElementById('messageResult').innerText = `Your message: "${msg}" has been sent! 💌`;
+        document.getElementById('userMessage').value = '';
+      }
+    }
+  </script></body>
+</html>
